@@ -6,7 +6,6 @@ export function round4(v: number): number {
   return (Math.round(v * 10000) / 10000).toFixed(4) as unknown as number;
 }
 
-
 export function round2f(v: number | undefined): string {
   if (v === undefined) {
     return '';

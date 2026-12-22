@@ -16,7 +16,6 @@ import {
 import { version } from './version';
 import { round4 } from './utility';
 
-
 type Axis = 'x' | 'y' | 'z';
 const AXES: Axis[] = ['x', 'y', 'z'];
 
@@ -382,42 +381,40 @@ function App() {
           onInput={(e) => setUSample(e.currentTarget.valueAsNumber)}
         />
         <div class="condensed">
-        <p class="result">Evaluation at u={uSample()}</p>
-        <p class="p1">
-          g1({uSample()})={poly1.toString()} = {round4(epoly1())}
-        </p>
-        <p class="p2">
-          g2({uSample()})={poly2.toString()} = {round4(epoly2())}
-        </p>
-        <p class="p3">
-          g3({uSample()})={poly3.toString()} = {round4(epoly3())}
-        </p>
-        <p class="p4">
-          g4({uSample()})={poly4.toString()} = {round4(epoly4())}
-        </p>
-        <p>--------</p>
-
-         <p class="result"> p({uSample()}) ={' '}</p>
+          <p class="result">Evaluation at u={uSample()}</p>
           <p class="p1">
-            g1({uSample()})&sdot;{basicPoints()[0].toString()}{' '}
-            +</p>
+            g1({uSample()})={poly1.toString()} = {round4(epoly1())}
+          </p>
+          <p class="p2">
+            g2({uSample()})={poly2.toString()} = {round4(epoly2())}
+          </p>
+          <p class="p3">
+            g3({uSample()})={poly3.toString()} = {round4(epoly3())}
+          </p>
+          <p class="p4">
+            g4({uSample()})={poly4.toString()} = {round4(epoly4())}
+          </p>
+          <p>--------</p>
+
+          <p class="result"> p({uSample()}) = </p>
+          <p class="p1">
+            g1({uSample()})&sdot;{basicPoints()[0].toString()} +
+          </p>
 
           <p class="p2">
-            g2({uSample()})&sdot;{basicPoints()[1].toString()}{' '}
-            +</p>
+            g2({uSample()})&sdot;{basicPoints()[1].toString()} +
+          </p>
 
           <p class="p3">
-            g3({uSample()})&sdot;{basicPoints()[2].toString()}{' '}
-                +</p>
+            g3({uSample()})&sdot;{basicPoints()[2].toString()} +
+          </p>
 
           <p class="p4">
             g4(
             {uSample()})&sdot;{basicPoints()[3].toString()}{' '}
           </p>
-          <p class = "result">
-          = {uSamplePoint().toString()}
-          </p>
-          </div>
+          <p class="result">= {uSamplePoint().toString()}</p>
+        </div>
       </details>
       <hr />
       <p>v: {version}</p>
