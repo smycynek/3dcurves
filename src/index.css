@@ -21,11 +21,11 @@ h1 {
 }
 
 p {
-  margin: 8px;
+  margin: 4px;
 }
 
 .condensed {
-  font-size: 0.8em;
+  font-size: 0.9em;
   line-height: 0.8em;
 }
 a {
@@ -56,13 +56,32 @@ a {
 }
 
 .scene-container {
-  width: min(64.8vw, 576px);
-  height: min(64.8vw, 576px);
-  margin: auto;
-  margin-bottom: 1rem;
+  /* Horizontal auto-centering only -- an auto top margin would make this a
+     flex cross-axis alignment, which bottom-anchors the canvas and makes it
+     jump down whenever the sibling details pane grows taller. */
+  margin: 5px auto 1rem;
+}
+
+@media (orientation: portrait) {
+  .scene-container {
+    width: min(70vw, 600px);
+    height: min(70vw, 600px);
+  }
+}
+
+/* In landscape the canvas shares the row with the controls pane, so size it
+   off the viewport's height (the scarce dimension) instead of its width --
+   otherwise a wide/short window hands the canvas a huge square and leaves
+   the controls pane squeezed into whatever is left over. */
+@media (orientation: landscape) {
+  .scene-container {
+    width: min(60vh, 600px);
+    height: min(60vh, 600px);
+  }
 }
 
 .scene-canvas {
+  margin-left: 5px;
   box-sizing: border-box;
   touch-action: none;
   border-width: 2px;
@@ -77,7 +96,7 @@ a {
   padding: 0;
 }
 .point-controls {
-  display: flex;
+
   flex-direction: column;
   gap: 0.5rem;
   width: min(72vw, 640px);
@@ -86,10 +105,11 @@ a {
 
 .point-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: left;
+  justify-content: left;
   gap: 0.75rem;
 }
+
 
 .point-label {
   width: 2rem;
@@ -141,16 +161,71 @@ a {
 }
 
 .reset-button {
-  width: 50px;
-  display: flex;
-  flex-direction: column;
-  margin: 0 auto;
+  display: block;
+  width: 90px;
+  margin: 1rem auto;
+  padding: 0.4rem 0;
+  font-family: monospace;
+  cursor: pointer;
 }
 
 details {
-  margin-left: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin-left: 5px;
+  margin-bottom: 0.5rem;
+}
+
+details > summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input[type='range'] {
+  display: block;
+  margin-left: 20px;
+  padding: 0;
+}
+
+details > :not(summary) {
+  padding: 0 1rem 0.75rem;
 }
 
 .result {
   font-weight: bold;
 }
+
+.container {
+  display: flex;
+  gap: .25rem; /* Adds spacing between elements */
+  align-items: flex-start;
+}
+
+/* Side-by-side when screen is wider than it is tall */
+@media (orientation: landscape) {
+  .container {
+    flex-direction: row;
+  }
+
+  /* Let the controls pane claim whatever width the (now height-capped)
+     canvas isn't using, instead of shrinking to its collapsed <details>
+     content and leaving the rest of the row empty. */
+  .box:not(.scene-container) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* Stacked vertically when screen is taller than it is wide */
+@media (orientation: portrait) {
+  .container {
+    flex-direction: column;
+  }
+}
+
+
+.box {
+
+}
+
+

@@ -29,6 +29,7 @@ function App() {
 
   const resetPoints = () => {
     setBasicPoints([...initialControlPoints]);
+    setUSample(0.5);
   };
   const [basicPoints, setBasicPoints] = createSignal<Point[]>([...initialControlPoints]);
   const [uSample, setUSample] = createSignal<number>(0.5);
@@ -290,10 +291,11 @@ function App() {
           range control to adjust a sample parameter and see it plotted as a small black point.
         </p>
       </header>
-      <div ref={container} class="scene-container">
+      <div class="container">
+      <div id ="pane2" ref={container} class="box scene-container">
         <canvas ref={canvas} class="scene-canvas" id="main-canvas"></canvas>
       </div>
-
+      <div id="pane2" class="box">
       <details>
         <summary>Control points</summary>
 
@@ -364,9 +366,7 @@ function App() {
               </div>
             )}
           </For>
-          <button class="reset-button" onClick={resetPoints}>
-            Reset
-          </button>
+
         </div>
       </details>
 
@@ -416,6 +416,11 @@ function App() {
           <p class="result">= {uSamplePoint().toString()}</p>
         </div>
       </details>
+      </div>
+      </div>
+            <button class="reset-button" onClick={resetPoints}>
+            Reset
+          </button>
       <hr />
       <p>v: {version}</p>
       <Show when={false}>

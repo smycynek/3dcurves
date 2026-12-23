@@ -73,7 +73,7 @@ export function drawControlPoints(
 ): THREE.Group {
   const group = new THREE.Group();
   points.forEach((p, idx) => {
-    const sphere = createSphere(p, colors[idx], false, 0.08);
+    const sphere = createSphere(p, colors[idx], false, 0.15);
     sphere.position.set(p.x, p.y, p.z);
     sphere.userData.pointIndex = idx;
     group.add(sphere);
