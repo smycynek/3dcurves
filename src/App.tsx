@@ -292,135 +292,134 @@ function App() {
         </p>
       </header>
       <div class="container">
-      <div id ="pane2" ref={container} class="box scene-container">
-        <canvas ref={canvas} class="scene-canvas" id="main-canvas"></canvas>
-      </div>
-      <div id="pane2" class="box">
-      <details>
-        <summary>Control points</summary>
+        <div id="pane2" ref={container} class="box scene-container">
+          <canvas ref={canvas} class="scene-canvas" id="main-canvas"></canvas>
+        </div>
+        <div id="pane2" class="box">
+          <details>
+            <summary>Control points</summary>
 
-        <div class="point-controls">
-          <For each={basicPoints()} keyed={false}>
-            {(point, i) => (
-              <div class="point-row">
-                <span class="point-label" style={{ color: pointColors[i] }}>
-                  P{i + 1}
-                </span>
-                {AXES.map((axis) => (
-                  <label class="point-field">
-                    {axis}
-                    <span class="number-stepper">
-                      <input
-                        id={`point-${i}-${axis}`}
-                        class="point-input"
-                        type="number"
-                        step="0.1"
-                        value={point()[axis]}
-                        onInput={(e) => {
-                          if (e.currentTarget.valueAsNumber > 10) {
-                            e.currentTarget.value = '10';
-                          }
-                          if (e.currentTarget.valueAsNumber < -10) {
-                            e.currentTarget.value = '-10';
-                          }
-                          updatePointAtAxis(i, axis, e.currentTarget.valueAsNumber);
-                        }}
-                      />
-                      <span class="stepper-buttons">
-                        <button
-                          type="button"
-                          class="stepper-btn"
-                          onPointerDown={(e) => {
-                            e.preventDefault();
-                            startButtonHold(i, axis, 0.1);
-                          }}
-                          onPointerUp={stopButtonHold}
-                          onPointerLeave={stopButtonHold}
-                          onPointerCancel={stopButtonHold}
-                          onClick={(e) => {
-                            if (e.detail === 0) bumpPointAtAxis(i, axis, 0.1);
-                          }}
-                        >
-                          +
-                        </button>
-                        <button
-                          type="button"
-                          class="stepper-btn"
-                          onPointerDown={(e) => {
-                            e.preventDefault();
-                            startButtonHold(i, axis, -0.1);
-                          }}
-                          onPointerUp={stopButtonHold}
-                          onPointerLeave={stopButtonHold}
-                          onPointerCancel={stopButtonHold}
-                          onClick={(e) => {
-                            if (e.detail === 0) bumpPointAtAxis(i, axis, -0.1);
-                          }}
-                        >
-                          −
-                        </button>
-                      </span>
+            <div class="point-controls">
+              <For each={basicPoints()} keyed={false}>
+                {(point, i) => (
+                  <div class="point-row">
+                    <span class="point-label" style={{ color: pointColors[i] }}>
+                      P{i + 1}
                     </span>
-                  </label>
-                ))}
-              </div>
-            )}
-          </For>
+                    {AXES.map((axis) => (
+                      <label class="point-field">
+                        {axis}
+                        <span class="number-stepper">
+                          <input
+                            id={`point-${i}-${axis}`}
+                            class="point-input"
+                            type="number"
+                            step="0.1"
+                            value={point()[axis]}
+                            onInput={(e) => {
+                              if (e.currentTarget.valueAsNumber > 10) {
+                                e.currentTarget.value = '10';
+                              }
+                              if (e.currentTarget.valueAsNumber < -10) {
+                                e.currentTarget.value = '-10';
+                              }
+                              updatePointAtAxis(i, axis, e.currentTarget.valueAsNumber);
+                            }}
+                          />
+                          <span class="stepper-buttons">
+                            <button
+                              type="button"
+                              class="stepper-btn"
+                              onPointerDown={(e) => {
+                                e.preventDefault();
+                                startButtonHold(i, axis, 0.1);
+                              }}
+                              onPointerUp={stopButtonHold}
+                              onPointerLeave={stopButtonHold}
+                              onPointerCancel={stopButtonHold}
+                              onClick={(e) => {
+                                if (e.detail === 0) bumpPointAtAxis(i, axis, 0.1);
+                              }}
+                            >
+                              +
+                            </button>
+                            <button
+                              type="button"
+                              class="stepper-btn"
+                              onPointerDown={(e) => {
+                                e.preventDefault();
+                                startButtonHold(i, axis, -0.1);
+                              }}
+                              onPointerUp={stopButtonHold}
+                              onPointerLeave={stopButtonHold}
+                              onPointerCancel={stopButtonHold}
+                              onClick={(e) => {
+                                if (e.detail === 0) bumpPointAtAxis(i, axis, -0.1);
+                              }}
+                            >
+                              −
+                            </button>
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </For>
+            </div>
+          </details>
 
+          <details open>
+            <summary>Blending functions</summary>
+            <input
+              type="range"
+              min="0"
+              max="1.00"
+              step="0.0001"
+              value={uSample()}
+              onInput={(e) => setUSample(e.currentTarget.valueAsNumber)}
+            />
+            <div class="condensed">
+              <p class="result">Evaluation at u={uSample()}</p>
+              <p class="p1">
+                g1({uSample()})={poly1.toString()} = {round4(epoly1())}
+              </p>
+              <p class="p2">
+                g2({uSample()})={poly2.toString()} = {round4(epoly2())}
+              </p>
+              <p class="p3">
+                g3({uSample()})={poly3.toString()} = {round4(epoly3())}
+              </p>
+              <p class="p4">
+                g4({uSample()})={poly4.toString()} = {round4(epoly4())}
+              </p>
+              <p>--------</p>
+
+              <p class="result"> p({uSample()}) = </p>
+              <p class="p1">
+                g1({uSample()})&sdot;{basicPoints()[0].toString()} +
+              </p>
+
+              <p class="p2">
+                g2({uSample()})&sdot;{basicPoints()[1].toString()} +
+              </p>
+
+              <p class="p3">
+                g3({uSample()})&sdot;{basicPoints()[2].toString()} +
+              </p>
+
+              <p class="p4">
+                g4(
+                {uSample()})&sdot;{basicPoints()[3].toString()}{' '}
+              </p>
+              <p class="result">= {uSamplePoint().toString()}</p>
+            </div>
+          </details>
         </div>
-      </details>
-
-      <details open>
-        <summary>Blending functions</summary>
-        <input
-          type="range"
-          min="0"
-          max="1.00"
-          step="0.0001"
-          value={uSample()}
-          onInput={(e) => setUSample(e.currentTarget.valueAsNumber)}
-        />
-        <div class="condensed">
-          <p class="result">Evaluation at u={uSample()}</p>
-          <p class="p1">
-            g1({uSample()})={poly1.toString()} = {round4(epoly1())}
-          </p>
-          <p class="p2">
-            g2({uSample()})={poly2.toString()} = {round4(epoly2())}
-          </p>
-          <p class="p3">
-            g3({uSample()})={poly3.toString()} = {round4(epoly3())}
-          </p>
-          <p class="p4">
-            g4({uSample()})={poly4.toString()} = {round4(epoly4())}
-          </p>
-          <p>--------</p>
-
-          <p class="result"> p({uSample()}) = </p>
-          <p class="p1">
-            g1({uSample()})&sdot;{basicPoints()[0].toString()} +
-          </p>
-
-          <p class="p2">
-            g2({uSample()})&sdot;{basicPoints()[1].toString()} +
-          </p>
-
-          <p class="p3">
-            g3({uSample()})&sdot;{basicPoints()[2].toString()} +
-          </p>
-
-          <p class="p4">
-            g4(
-            {uSample()})&sdot;{basicPoints()[3].toString()}{' '}
-          </p>
-          <p class="result">= {uSamplePoint().toString()}</p>
-        </div>
-      </details>
       </div>
-      </div>
-            <button class="reset-button" onClick={resetPoints}>
-            Reset
-          </button>
+      <button class="reset-button" onClick={resetPoints}>
+        Reset
+      </button>
       <hr />
       <p>v: {version}</p>
       <Show when={false}>
