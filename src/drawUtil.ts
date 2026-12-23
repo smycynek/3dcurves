@@ -40,7 +40,8 @@ function createSphere(
   point: Point,
   color: number,
   transparent: boolean,
-  radius: number
+  radius: number,
+  highlighted: boolean = false
 ): THREE.Mesh {
   const segments = 32;
   const geometry = new THREE.SphereGeometry(radius, segments, segments);
@@ -49,6 +50,8 @@ function createSphere(
     roughness: 0.5,
     transparent: transparent,
     opacity: transparent ? 0.75 : 1.0,
+    emissive: highlighted ? 0x999999 : 0x000000,
+    emissiveIntensity: highlighted ? 1.0 : 0,
   });
   const sphere = new THREE.Mesh(geometry, material);
   sphere.position.set(point.x, point.y, point.z);
@@ -59,7 +62,8 @@ function createBox(point: Point, color: number, width: number): THREE.Mesh {
   const geometry = new THREE.BoxGeometry(width, width, width);
   const material = new THREE.MeshStandardMaterial({
     color: color,
-    roughness: 0.5,
+    roughness: 0.0,
+    metalness: 1.0
   });
   const box = new THREE.Mesh(geometry, material);
   box.position.set(point.x, point.y, point.z);
@@ -69,11 +73,12 @@ function createBox(point: Point, color: number, width: number): THREE.Mesh {
 export function drawControlPoints(
   scene: THREE.Scene,
   points: Point[],
-  colors: number[]
+  colors: number[],
+  draggingIndex: number | null = null
 ): THREE.Group {
   const group = new THREE.Group();
   points.forEach((p, idx) => {
-    const sphere = createSphere(p, colors[idx], false, 0.15);
+    const sphere = createSphere(p, colors[idx], false, 0.15, idx === draggingIndex);
     sphere.position.set(p.x, p.y, p.z);
     sphere.userData.pointIndex = idx;
     group.add(sphere);
@@ -82,8 +87,9 @@ export function drawControlPoints(
   return group;
 }
 
-export function drawSamplePoint(scene: THREE.Scene, Point: Point): THREE.Mesh {
-  const box = createBox(Point, 0x555555, 0.08);
+export function drawSamplePoint(scene: THREE.Scene, point: Point): THREE.Mesh {
+  const grey = 0x666666;
+  const box = createBox(point, grey, 0.08);
   scene.add(box);
   return box;
 }

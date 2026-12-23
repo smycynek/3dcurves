@@ -77,6 +77,7 @@ function App() {
   let holdIntervalId: ReturnType<typeof setInterval> | undefined;
 
   const stopButtonHold = () => {
+
     if (holdTimeoutId !== undefined) {
       clearTimeout(holdTimeoutId);
       holdTimeoutId = undefined;
@@ -102,20 +103,23 @@ function App() {
   onCleanup(stopButtonHold);
 
   const [scene, setScene] = createSignal<THREE.Scene | undefined>(undefined);
+  const [draggingIndex, setDraggingIndex] = createSignal<number | null>(null);
 
   // draw curve tube and control points
   createEffect(
     () => {
       const currentScene = scene();
-      return currentScene ? ([currentScene, basicPoints()] as const) : undefined;
+      return currentScene
+        ? ([currentScene, basicPoints(), draggingIndex()] as const)
+        : undefined;
     },
-    (pair) => {
-      if (!pair) return;
-      const [currentScene, points] = pair;
+    (triple) => {
+      if (!triple) return;
+      const [currentScene, points, dragIndex] = triple;
 
       const resolvedPoints: Point[] = evaluateFourPointSpaceCurve(points);
       const curveObject = drawCurveFromPoints(currentScene, resolvedPoints, curveColor);
-      const pointCloud = drawControlPoints(currentScene, points, pointColors3Js);
+      const pointCloud = drawControlPoints(currentScene, points, pointColors3Js, dragIndex);
 
       return () => {
         currentScene.remove(curveObject);
@@ -166,8 +170,6 @@ function App() {
     const pointer = new THREE.Vector2();
     const dragPlane = new THREE.Plane();
     const dragPoint = new THREE.Vector3();
-
-    let draggingIndex: number | null = null;
 
     if (!canvas || !container) return;
 
@@ -229,7 +231,7 @@ function App() {
       if (!hit) return; // We are selecting empty canvas space, so just spin/zoom the camera.
 
       // We selected a control point, so adjust it
-      draggingIndex = hit.object.userData.pointIndex as number;
+      setDraggingIndex(hit.object.userData.pointIndex as number);
       controls.enabled = false;
 
       const cameraDirection = new THREE.Vector3();
@@ -240,17 +242,18 @@ function App() {
     };
 
     const onMouseOrTapPointerMove = (event: PointerEvent) => {
-      if (draggingIndex === null) return;
+      const index = draggingIndex();
+      if (index === null) return;
       updatePointerFromEvent(event);
       raycaster.setFromCamera(pointer, camera);
       if (!raycaster.ray.intersectPlane(dragPlane, dragPoint)) return; // Just a canvas rotate/zoom
       // We are adjusting a control point, set it to the new drag position.
-      setPointPositionFromDrag(draggingIndex, dragPoint.x, dragPoint.y, dragPoint.z);
+      setPointPositionFromDrag(index, dragPoint.x, dragPoint.y, dragPoint.z);
     };
 
     const stopDragging = (event: PointerEvent) => {
-      if (draggingIndex === null) return;
-      draggingIndex = null;
+      if (draggingIndex() === null) return;
+      setDraggingIndex(null);
       controls.enabled = true;
       canvas!.releasePointerCapture(event.pointerId);
     };
