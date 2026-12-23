@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { For, Show, createEffect, createSignal, onCleanup, onSettled } from 'solid-js';
+import { For, createEffect, createSignal, onCleanup, onSettled } from 'solid-js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { Point } from './Point';
@@ -424,10 +424,8 @@ function App() {
         Reset
       </button>
       <hr />
-      <p>v: {version}</p>
-      <Show when={false}>
+        <p>v: {version}</p>
         <a href="https://github.com/smycynek/3dcurves">https://github.com/smycynek/3dcurves</a>
-      </Show>
     </div>
   );
 }
