@@ -63,7 +63,7 @@ function createBox(point: Point, color: number, width: number): THREE.Mesh {
   const material = new THREE.MeshStandardMaterial({
     color: color,
     roughness: 0.0,
-    metalness: 1.0
+    metalness: 1.0,
   });
   const box = new THREE.Mesh(geometry, material);
   box.position.set(point.x, point.y, point.z);

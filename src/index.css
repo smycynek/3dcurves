@@ -24,6 +24,11 @@ p {
   margin: 4px;
 }
 
+.about {
+  font-family: sans-serif;
+  margin-bottom: 8px;
+}
+
 .condensed {
   font-size: 0.9em;
   line-height: 0.8em;
@@ -99,7 +104,7 @@ a {
   flex-direction: column;
   gap: 0.5rem;
   width: min(72vw, 640px);
-  margin: 1rem auto;
+  margin: 1rem;
 }
 
 .point-row {
@@ -163,7 +168,6 @@ a {
   width: 90px;
   margin: 1rem auto;
   padding: 0.4rem 0;
-  font-family: monospace;
   cursor: pointer;
 }
 

@@ -77,7 +77,6 @@ function App() {
   let holdIntervalId: ReturnType<typeof setInterval> | undefined;
 
   const stopButtonHold = () => {
-
     if (holdTimeoutId !== undefined) {
       clearTimeout(holdTimeoutId);
       holdTimeoutId = undefined;
@@ -109,9 +108,7 @@ function App() {
   createEffect(
     () => {
       const currentScene = scene();
-      return currentScene
-        ? ([currentScene, basicPoints(), draggingIndex()] as const)
-        : undefined;
+      return currentScene ? ([currentScene, basicPoints(), draggingIndex()] as const) : undefined;
     },
     (triple) => {
       if (!triple) return;
@@ -287,12 +284,24 @@ function App() {
   return (
     <div>
       <header class="header">
-        <h1 class="title">4-point space curves</h1>
-        <p>
-          {' '}
-          Drag the colored points or use the number steppers to adjust their positions. Drag the
-          range control to adjust a sample parameter and see it plotted as a small black point.
-        </p>
+        <h1 class="title about">4-point space curve</h1>
+        <details class="about">
+          <summary>
+            Drag the colored points or use the number steppers to adjust their positions (more...)
+          </summary>
+          <p>
+            Drag the range control to adjust a sample parameter and see it plotted as a small black
+            point.
+          </p>
+
+          <p>
+            This is another implementation of a curve from Mortensen's *Geometric Modeling* book.
+            This time, we have a space curve, a curve that isn't bound to a single plane and is
+            defined by four control points. The basis functions (below) are well documented, and
+            evaluating from from u = 0 to u = 1 allows us to weight those control points to get a
+            final plotted point.
+          </p>
+        </details>
       </header>
       <div class="container">
         <div id="pane2" ref={container} class="box scene-container">
@@ -300,7 +309,7 @@ function App() {
         </div>
         <div id="pane2" class="box">
           <details>
-            <summary>Control points</summary>
+            <summary class="about">Control points</summary>
 
             <div class="point-controls">
               <For each={basicPoints()} keyed={false}>
@@ -373,7 +382,7 @@ function App() {
           </details>
 
           <details open>
-            <summary>Blending functions</summary>
+            <summary class="about">Blending functions</summary>
             <input
               type="range"
               min="0"
@@ -420,12 +429,14 @@ function App() {
           </details>
         </div>
       </div>
-      <button class="reset-button" onClick={resetPoints}>
+      <button class="reset-button about" onClick={resetPoints}>
         Reset
       </button>
       <hr />
-        <p>v: {version}</p>
-        <a href="https://github.com/smycynek/3dcurves">https://github.com/smycynek/3dcurves</a>
+      <p class="about">version: {version}</p>
+      <a class="about" href="https://github.com/smycynek/3dcurves">
+        https://github.com/smycynek/3dcurves
+      </a>
     </div>
   );
 }
